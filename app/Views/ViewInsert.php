@@ -67,7 +67,24 @@
             box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
 
-        button {
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-primary {
             width: 100%;
             padding: 12px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -77,7 +94,32 @@
             font-size: 16px;
             font-weight: 500;
             cursor: pointer;
-            transition: transform 0.2s ease;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .btn-back {
+            width: 100%;
+            padding: 12px;
+            background: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .btn-primary:hover, .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
 
         button:hover {
@@ -112,8 +154,13 @@
             <label for="usu_cedula">Cédula</label>
             <input type="text" name="usu_cedula" id="usu_cedula">
             <label for="usu_estado">Estado</label>
-            <input type="text" name="usu_estado" id="usu_estado">
-            <button type="submit">Registrar</button>
+            <select name="usu_estado" id="usu_estado" class="form-select" required>
+                <option value="">Seleccione un estado</option>
+                <option value="Activo">Activo</option>
+                <option value="Inactivo">Inactivo</option>
+            </select>
+            <button type="submit" class="btn-primary">Registrar</button>
+            <a href="<?= base_url('/') ?>" class="btn-back">Volver</a>
         </form>
     </div>
 </body>

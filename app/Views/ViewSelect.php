@@ -1,14 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
+<?= $this->extend('layouts/main') ?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-</head>
-
-<body>
+<?= $this->section('content') ?>
 
     <?php if (session()->getFlashdata('success')) { ?>
         <script>
@@ -17,6 +9,12 @@
     <?php } ?>
 
     <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Panel de Administración</h2>
+            <a href="<?= base_url('logout') ?>" class="btn btn-outline-danger">
+                <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+            </a>
+        </div>
         <table class="table table-sm table-dark">
             <h4>Usuarios</h4>
             <tr>
@@ -60,6 +58,4 @@
             <?php endforeach ?>
         </table>
     </div>
-</body>
-
-</html>
+<?= $this->endSection() ?>

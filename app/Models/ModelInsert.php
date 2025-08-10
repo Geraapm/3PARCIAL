@@ -9,13 +9,12 @@ class ModelInsert extends Model
     public function FuncionInsertUsuario($data)
     {
         try {
-            $passencript = password_hash($data['usu_pass'], PASSWORD_DEFAULT);
             return $this->db->query(
                 "CALL SP_INSERT_USUARIO(?, ?, ?, ?, ?)",
                 [
                     $data['usu_nombre'],
                     $data['usu_correo'],
-                    $passencript,
+                    $data['usu_pass'], // Storing password in plain text
                     $data['usu_cedula'],
                     $data['usu_estado']
                 ]
